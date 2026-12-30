@@ -26,7 +26,7 @@ async function put(uid,f){ if(f.size>50*1024*1024){alert("Maximum file size is 5
 function Item({u,who,children}){ const s=fileUrl(u.path), v=yt(u.path);
   return h`<div className="card"><h3>${u.title}</h3><p className="text-sm text-cyan-300">${who} · ${u.category} ${u.event_date||""} ${u.location||""}</p>
   ${v?h`<iframe className="w-full aspect-video" src=${"https://www.youtube-nocookie.com/embed/"+v} allowFullScreen></iframe>`
-  :/\.(mp4|webm)$/.test(s)?h`<video controls preload="metadata" src=${s}></video>`
+ :/\.(mp4|webm)$/.test(s)?h`<video controls playsInline className="w-full max-h-96" preload="metadata" src=${s}></video>`
   :/\.(jpe?g|png|webp)$/.test(s)?h`<img loading="lazy" src=${s} alt=${u.title}/>`
   :h`<a className="underline" href=${s} target="_blank" rel="noreferrer">Open or download</a>`}<p>${u.description}</p>${children}</div>`}
 
